@@ -52,7 +52,7 @@
 <details class="box">
 	<summary class="has-text-weight-semibold">What should I do if I can't log in?</summary>
 	<p class="mt-2">
-		Check your username and password are typed correctly else reset your password on login page. If you don't have an account yet, go to
-		the Register page to make one.
+		Check your username and password are typed correctly else reset your password on login page. If
+		you don't have an account yet, go to the Register page to make one.
 	</p>
 </details>

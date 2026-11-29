@@ -12,9 +12,7 @@
 
 {#if !data.user}
 	{#if deleted}
-		<div class="notification is-success" role="status">
-			Your account has been deleted.
-		</div>
+		<div class="notification is-success" role="status">Your account has been deleted.</div>
 	{/if}
 	<section class="hero is-medium hero-bg">
 		<div class="hero-body">
