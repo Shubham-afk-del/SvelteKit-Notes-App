@@ -70,11 +70,11 @@ npm run format
 
 Three flows let a user manage their own account.
 
-| Flow             | Where                                       | Verifies                                | Updates                                              |
-| ---------------- | ------------------------------------------- | --------------------------------------- | ---------------------------------------------------- |
-| Forgot password  | `/forgot-password` (link on the login page) | username exists; new password matches confirm | replaces the bcrypt hash, redirects to `/login?reset=1` |
-| Reset password   | `/settings` -> "Reset password" form        | current password (bcrypt compare); new password meets `userSchema`; new differs from current | replaces the bcrypt hash, shows "Password updated."  |
-| Delete account   | `/settings` -> "Delete account" form        | current password (bcrypt compare); confirm field equals literal `DELETE` | deletes notes + categories + user in one SQL transaction, clears the session cookie, redirects to `/?deleted=1` |
+| Flow            | Where                                       | Verifies                                                                                     | Updates                                                                                                         |
+| --------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Forgot password | `/forgot-password` (link on the login page) | username exists; new password matches confirm                                                | replaces the bcrypt hash, redirects to `/login?reset=1`                                                         |
+| Reset password  | `/settings` -> "Reset password" form        | current password (bcrypt compare); new password meets `userSchema`; new differs from current | replaces the bcrypt hash, shows "Password updated."                                                             |
+| Delete account  | `/settings` -> "Delete account" form        | current password (bcrypt compare); confirm field equals literal `DELETE`                     | deletes notes + categories + user in one SQL transaction, clears the session cookie, redirects to `/?deleted=1` |
 
 Each flow re-uses `userSchema` and `bcrypt.hash(..., 12)` so the password rules
 are the same as registration. Account deletion uses `db.transaction(...)` from

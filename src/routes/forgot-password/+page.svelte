@@ -10,9 +10,7 @@
 	<form method="POST" class="box">
 		<h1 class="title">Reset password</h1>
 
-		<p class="mb-4">
-			Enter your username and a new password to reset your account password.
-		</p>
+		<p class="mb-4">Enter your username and a new password to reset your account password.</p>
 
 		{#if form?.error}
 			<p class="help is-danger" role="alert">{form.error}</p>

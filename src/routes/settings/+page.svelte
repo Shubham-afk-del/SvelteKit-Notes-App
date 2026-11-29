@@ -78,8 +78,10 @@
 					<button
 						class="button is-small is-danger"
 						type="submit"
-						aria-label="Remove category {category.name}">Remove</button
+						aria-label="Remove category {category.name}"
 					>
+						Remove
+					</button>
 				</form>
 			</li>
 		{/each}
@@ -89,9 +91,7 @@
 <h2 class="subtitle mt-6">Reset password</h2>
 
 <form method="POST" action="?/resetPassword" class="box" style="max-width: 30rem;">
-	<p class="mb-3">
-		Enter your current password and choose a new one.
-	</p>
+	<p class="mb-3">Enter your current password and choose a new one.</p>
 
 	{#if form?.passwordError}
 		<p class="help is-danger" role="alert">{form.passwordError}</p>
@@ -140,8 +140,8 @@
 	}}
 >
 	<p class="mb-3">
-		Deleting your account permanently removes your notes, your categories and
-		your sign-in. This cannot be undone.
+		Deleting your account permanently removes your notes, your categories and your sign-in. This
+		cannot be undone.
 	</p>
 
 	{#if form?.deleteError}
