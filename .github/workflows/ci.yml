@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npx prettier --check .
+
+      - run: npm run build
+
+      - name: Smoke test the built app
+        run: |
+          # throwaway signing key, made fresh for this run only
+          export JWT_TOKEN="$(openssl rand -hex 24)"
+          npx vite preview --port 4173 --strictPort > preview.log 2>&1 &
+          trap 'kill $! 2>/dev/null; cat preview.log' EXIT
+          for i in $(seq 1 60); do
+            curl -s -o /dev/null --max-time 2 http://localhost:4173 && break
+            sleep 1
+          done
+          node scripts/smoke.mjs http://localhost:4173
